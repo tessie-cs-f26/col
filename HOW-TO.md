@@ -32,6 +32,12 @@ Each program page works at any repository address, because its links are relativ
 - Use first names only, and check your school's policy and family permission for posting student work.
 - Answers to `input()` appear in a pop-up box, and the questions and answers are shown in the black box. If a visitor ticks "don't allow dialogs," reloading the page brings them back.
 
-## Programs with extra files
+## Programs that use words.py
 
-If a program imports one of the student's own files (Wyattrle uses `from words import WORDS`), put that file in the program's folder next to `main.py`. Then, in that program's `index.html`, make two changes: add the file to the `config` on the `<script type="py" terminal worker ...>` line, and add a matching fetch to the fallback script. Copy both from `programs/wyattrle/index.html`.
+`words.py` sits at the top of the repository and is shared by every program that does `from words import WORDS`. For such a program, copy the `<script type="py" terminal worker ...>` line and the fallback script from `programs/wyattrle/index.html`. They load `../../words.py`, so the page must live two folders below the top, as in `programs/<name>/`.
+
+For any other extra file a student imports, put it next to `main.py` and point the same `config` and fetch at that file instead.
+
+## Programs that use an add-on library
+
+Wordalopod imports `wonderwords`. Its page lists the library in the `config` on the `<script type="py" terminal worker ...>` line, and the fallback script installs it with `micropip`. Copy both from `programs/wordalopod/index.html` and change the library name. Only pure Python libraries work in the browser, so test each one on the live page first.

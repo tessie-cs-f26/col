@@ -162,10 +162,10 @@ def random_game():
         color_list.append(get_letter_colors(guess,secret_word))
         display_board(guess_list,color_list,5,allowed_guesses)
         guesses+=1
-        if color_list==[['green', 'green', 'green', 'green', 'green']]:
+        if color_list[-1]==['green', 'green', 'green', 'green', 'green']:
             print("You won!")
             break
-    if color_list!=[['green', 'green', 'green', 'green', 'green']]:
+    if color_list[-1]!=['green', 'green', 'green', 'green', 'green']:
         print("Sorry, you lost. The word was:", secret_word)
     again=input("Would you like to play again? (yes or no)").lower()
     if again=="yes".lower():
@@ -229,13 +229,12 @@ def chosen_word_game(secret_word):
         guess=get_player_guess(all_words,5)
         guess_list.append(guess)
         color_list.append(get_letter_colors(guess,secret_word))
-        print(color_list)
         display_board(guess_list,color_list,5,allowed_guesses)
         guesses+=1
-        if color_list==[['green', 'green', 'green', 'green', 'green']]:
+        if color_list[-1]==['green', 'green', 'green', 'green', 'green']:
             print("You won!")
             break
-    if color_list!=[['green', 'green', 'green', 'green', 'green']]:
+    if color_list[-1]!=['green', 'green', 'green', 'green', 'green']:
         print("Sorry, you lost. The word was:", secret_word)
     again=input("Would you like to play again? (yes or no)").lower()
     if again=="yes".lower():

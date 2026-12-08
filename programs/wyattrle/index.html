@@ -146,7 +146,7 @@
   <section class="sheet">
     <h2>What it does</h2>
     <!-- EDIT 4: one or two plain sentences about the program -->
-    <p>A word-guessing game. Guess the secret five-letter word in a limited number of tries. Green means the right letter in the right place, yellow means the right letter in the wrong place. Play against a random word, or pick a word for a friend. The word list comes from a second file, words.py.</p>
+    <p>A word-guessing game. Guess the secret five-letter word in a limited number of tries. Green means the right letter in the right place, yellow means the right letter in the wrong place. Play against a random word, or pick a word for a friend. The word list comes from a shared file, words.py.</p>
   </section>
 
   <section class="sheet">
@@ -174,7 +174,7 @@
           var html;
           if (window.crossOriginIsolated) {
             // Typing happens inside the black box.
-            html = '<script type="py" terminal worker src="./main.py" config=\'{"files":{"./words.py":"./words.py"}}\'>' + close;
+            html = '<script type="py" terminal worker src="./main.py" config=\'{"files":{"../../words.py":"./words.py"}}\'>' + close;
           } else if (canTry && "serviceWorker" in navigator) {
             // First visit: wait for the helper to switch on, then reload once.
             html = '<p class="wait">Getting ready...</p>';
@@ -197,7 +197,7 @@
               "builtins.input = browser_input",
               "",
               "# main.py does 'from words import WORDS', so copy words.py next to it first.",
-              "response = await fetch('./words.py')",
+              "response = await fetch('../../words.py')",
               "with open('words.py', 'w') as f:",
               "    f.write(await response.text())"
             ].join("\n");
@@ -218,7 +218,7 @@
   <section class="sheet">
     <h2>The code</h2>
     <pre><code id="source">Loading the code...</code></pre>
-    <p class="hint" style="margin-top:10px">Or open <a href="./main.py">main.py</a> or <a href="./words.py">words.py</a> as plain text.</p>
+    <p class="hint" style="margin-top:10px">Or open <a href="./main.py">main.py</a> or <a href="../../words.py">words.py</a> as plain text.</p>
   </section>
 </main>
 
