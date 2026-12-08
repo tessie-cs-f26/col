@@ -70,6 +70,10 @@ def get_letter_colors(guess, secret_word):
         if color_list[index] == "gray":
             if guess_list[index] in secret_word_list:
                 color_list[index] = "yellow"
+
+                spot = secret_word_list.index(guess[index])
+                secret_word_list[spot] = ""
+
         index = index + 1
 
     return color_list
@@ -154,3 +158,10 @@ def play_game():
 
 
 play_game()
+
+
+
+
+
+
+    
