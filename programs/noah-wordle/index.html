@@ -217,19 +217,42 @@
 
   <section class="sheet">
     <h2>The code</h2>
-    <pre><code id="source">Loading the code...</code></pre>
-    <p class="hint" style="margin-top:10px">Or open <a href="./main.py">main.py</a> or <a href="../../words.py">words.py</a> as plain text.</p>
+    <div class="actions" style="margin-top:0">
+      <button type="button" id="toggle-code" aria-expanded="false" aria-controls="code-wrap">Show the code</button>
+    </div>
+    <div id="code-wrap" hidden>
+      <pre style="margin-top:14px"><code id="source">Loading the code...</code></pre>
+      <p class="hint" style="margin-top:10px">Or open <a href="./main.py">main.py</a> or <a href="../../words.py">words.py</a> as plain text.</p>
+    </div>
   </section>
 </main>
 
 <script>
-  // Shows main.py on the page, so the code is always the same code that runs.
-  fetch("./main.py")
-    .then(function (r) { return r.text(); })
-    .then(function (t) { document.getElementById("source").textContent = t; })
-    .catch(function () {
-      document.getElementById("source").textContent = "Could not load main.py.";
+  // The code stays hidden until the button is pressed. It loads main.py then, so it is always the same code that runs.
+  (function () {
+    var button = document.getElementById("toggle-code");
+    var wrap = document.getElementById("code-wrap");
+    var loaded = false;
+    button.addEventListener("click", function () {
+      var opening = wrap.hasAttribute("hidden");
+      if (opening) {
+        wrap.removeAttribute("hidden");
+        if (!loaded) {
+          loaded = true;
+          fetch("./main.py")
+            .then(function (r) { return r.text(); })
+            .then(function (t) { document.getElementById("source").textContent = t; })
+            .catch(function () {
+              document.getElementById("source").textContent = "Could not load main.py.";
+            });
+        }
+      } else {
+        wrap.setAttribute("hidden", "");
+      }
+      button.textContent = opening ? "Hide the code" : "Show the code";
+      button.setAttribute("aria-expanded", opening ? "true" : "false");
     });
+  })();
 </script>
 </body>
 </html>
