@@ -4,4 +4,5 @@ Final projects from our intro Python class. Choose a student to open their proje
 
 - [Jasmina H.](programs/wordalopod/)
 - [Noah D.](programs/noah-wordle/)
+- [Samika H.](programs/samika-wordle/)
 - [Wyatt A.](programs/wyattrle/)
