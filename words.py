@@ -1,4 +1,5 @@
 WORDS = """
+exit
 which
 there
 their
