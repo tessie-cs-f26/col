@@ -85,7 +85,14 @@
     }
     .grid > li { min-width: 0; }
     .grid { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 0; margin: 0 0 56px; list-style: none; }
-    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .card { padding: 14px 10px; gap: 12px; border-radius: 16px; align-items: center; text-align: center; }
+      .avatar { width: 48px; height: 48px; font-size: 1.5rem; border-radius: 12px; }
+      .name { font-size: 1.05rem; }
+      .row { justify-content: center; margin-top: 0; }
+      .sub { font-size: .8rem; }
+    }
     .card {
       display: flex; flex-direction: column; gap: 18px; height: 100%; text-decoration: none; color: inherit;
       background: var(--card); border: 1px solid var(--edge); border-radius: 20px; padding: 22px;
