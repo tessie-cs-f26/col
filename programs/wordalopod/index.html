@@ -261,13 +261,27 @@
       return out;
     }
 
+    async function derive(password, salt, iterations, usage) {
+      var keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+        keyMaterial, { name: "AES-GCM", length: 256 }, false, [usage]);
+    }
+
     async function decryptWith(password) {
       var enc = await (await fetch("./main.enc")).json();
-      var keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
-      var key = await crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: bytes(enc.salt), iterations: enc.iter, hash: "SHA-256" },
-        keyMaterial, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(enc.iv) }, key, bytes(enc.data));
+      // The program is locked with a random key, and that key is locked once per password.
+      var dekBytes = null;
+      for (var i = 0; i < enc.wraps.length && !dekBytes; i++) {
+        var w = enc.wraps[i];
+        try {
+          var wrapKey = await derive(password, bytes(w.salt), enc.iter, "decrypt");
+          dekBytes = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(w.iv) }, wrapKey, bytes(w.data));
+        } catch (err) { dekBytes = null; }
+      }
+      if (!dekBytes) throw new Error("wrong password");
+      var dek = await crypto.subtle.importKey("raw", dekBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+      var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(enc.iv) }, dek, bytes(enc.data));
       return new TextDecoder().decode(plain);
     }
 
