@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Python Showcase</title>
+  <meta name="description" content="Final projects from our intro Python class.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbf8f1;
+      --ink: #1d2b28;
+      --soft: #55645f;
+      --card: #ffffff;
+      --edge: #e3ddcf;
+      --green: #6aaa64;
+      --yellow: #c9b458;
+      --grey: #787c7e;
+      --teal: #2f6f5e;
+      --coral: #d9694f;
+      --blue: #4a7fc1;
+      --shadow: 0 1px 0 rgba(29,43,40,.06), 0 10px 24px -12px rgba(29,43,40,.28);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14201d; --ink: #f3efe4; --soft: #b5c2bc; --card: #1d2c28; --edge: #2f423c;
+        --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 24px -12px rgba(0,0,0,.6);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      font-size: 18px; line-height: 1.6;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2251.96%22%20height=%2290.00%22%20viewBox=%220%200%2051.96%2090.00%22%3E%3Cpolygon%20points=%220.00,0.00%20-0.00,-30.00%2025.98,-15.00%2025.98,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%220.00,0.00%20-25.98,15.00%20-25.98,-15.00%20-0.00,-30.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%220.00,0.00%2025.98,15.00%200.00,30.00%20-25.98,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,0.00%2051.96,-30.00%2077.94,-15.00%2077.94,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,0.00%2025.98,15.00%2025.98,-15.00%2051.96,-30.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,0.00%2077.94,15.00%2051.96,30.00%2025.98,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,45.00%2025.98,15.00%2051.96,30.00%2051.96,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,45.00%20-0.00,60.00%200.00,30.00%2025.98,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,45.00%2051.96,60.00%2025.98,75.00%20-0.00,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,45.00%20-25.98,15.00%20-0.00,30.00%200.00,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,45.00%20-51.96,60.00%20-51.96,30.00%20-25.98,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,45.00%200.00,60.00%20-25.98,75.00%20-51.96,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2277.94,45.00%2077.94,15.00%20103.92,30.00%20103.92,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2277.94,45.00%2051.96,60.00%2051.96,30.00%2077.94,15.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2277.94,45.00%20103.92,60.00%2077.94,75.00%2051.96,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%220.00,90.00%20-0.00,60.00%2025.98,75.00%2025.98,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%220.00,90.00%20-25.98,105.00%20-25.98,75.00%20-0.00,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%220.00,90.00%2025.98,105.00%200.00,120.00%20-25.98,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,90.00%2051.96,60.00%2077.94,75.00%2077.94,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,90.00%2025.98,105.00%2025.98,75.00%2051.96,60.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2251.96,90.00%2077.94,105.00%2051.96,120.00%2025.98,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,135.00%2025.98,105.00%2051.96,120.00%2051.96,150.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,135.00%20-0.00,150.00%200.00,120.00%2025.98,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%2225.98,135.00%2051.96,150.00%2025.98,165.00%20-0.00,150.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,135.00%20-25.98,105.00%20-0.00,120.00%200.00,150.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.088%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,135.00%20-51.96,150.00%20-51.96,120.00%20-25.98,105.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.144%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3Cpolygon%20points=%22-25.98,135.00%200.00,150.00%20-25.98,165.00%20-51.96,150.00%22%20fill=%22%232f6f5e%22%20fill-opacity=%220.048%22%20stroke=%22%23fbf8f1%22%20stroke-width=%221.2%22/%3E%3C/svg%3E");
+      background-size: 104px auto; opacity: .6;
+    }
+    @media (prefers-color-scheme: dark) { body::before { opacity: .1; } }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+    header.hero { padding: 64px 0 36px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem;
+      color: var(--teal); background: rgba(47,111,94,.12); padding: 6px 14px; border-radius: 999px;
+    }
+    @media (prefers-color-scheme: dark) { .eyebrow { color: #9fd3c2; background: rgba(159,211,194,.12); } }
+    h1 {
+      font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif; font-weight: 700;
+      font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.05; margin: 18px 0 14px; letter-spacing: -.01em;
+    }
+    .lede { max-width: 38em; margin: 0 auto; color: var(--soft); font-size: 1.15rem; }
+
+    .tiles { display: flex; justify-content: center; gap: 10px; margin: 0 0 26px; }
+    .tile {
+      width: clamp(44px, 10vw, 66px); aspect-ratio: 1; display: grid; place-items: center;
+      font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; font-size: clamp(1.4rem, 4vw, 2.1rem); color: #fff;
+      border-radius: 10px; box-shadow: var(--shadow); animation: flip .7s ease both;
+    }
+    .tile:nth-child(2) { animation-delay: .08s; } .tile:nth-child(3) { animation-delay: .16s; }
+    .tile:nth-child(4) { animation-delay: .24s; } .tile:nth-child(5) { animation-delay: .32s; } .tile:nth-child(6) { animation-delay: .4s; }
+    .g { background: var(--green); } .y { background: var(--yellow); color: #2b2608; } .x { background: var(--grey); }
+    @keyframes flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    .note {
+      margin: 8px auto 40px; max-width: 46em; background: var(--card); border: 1px solid var(--edge); border-radius: 16px;
+      padding: 18px 22px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: flex-start;
+    }
+    .note svg { flex: none; margin-top: 3px; color: var(--teal); }
+    @media (prefers-color-scheme: dark) { .note svg { color: #9fd3c2; } }
+    .note p { margin: 0; color: var(--soft); }
+    .note strong { color: var(--ink); }
+
+    h2.section {
+      font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; font-size: 1.5rem; margin: 0 0 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 20px; padding: 0; margin: 0 0 56px; list-style: none; }
+    .card {
+      display: flex; flex-direction: column; gap: 18px; height: 100%; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--edge); border-radius: 20px; padding: 22px;
+      box-shadow: var(--shadow); border-top: 6px solid var(--accent);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card:focus-visible { outline: 3px solid #f2b705; outline-offset: 4px; }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center;
+      font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; font-size: 2rem;
+    }
+    .name { font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; font-size: 1.55rem; line-height: 1.15; margin: 0; }
+    .sub { font-size: .9rem; color: var(--soft); }
+    .row { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .lock { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--soft); }
+    .open { font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+    .open span { transition: transform .18s ease; display: inline-block; }
+    .card:hover .open span { transform: translateX(4px); }
+    .c0 { --accent: var(--green); } .c1 { --accent: var(--blue); } .c2 { --accent: var(--coral); } .c3 { --accent: var(--teal); }
+    .c0 .avatar { color: #fff; }
+    .c1 .open { color: #3569a6; } .c2 .open { color: #b8503a; } .c0 .open { color: #4c8747; }
+    @media (prefers-color-scheme: dark) { .c1 .open { color: #8db6ea; } .c2 .open { color: #f09a85; } .c0 .open { color: #96d08f; } .c3 .open { color: #8ed0bd; } }
+
+    footer { border-top: 1px solid var(--edge); padding: 26px 0 44px; text-align: center; color: var(--soft); font-size: .95rem; }
+    @media (prefers-reduced-motion: reduce) { .tile { animation: none; } .card, .open span { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="tiles" aria-hidden="true">
+        <div class="tile g">P</div><div class="tile y">Y</div><div class="tile x">T</div>
+        <div class="tile g">H</div><div class="tile y">O</div><div class="tile x">N</div>
+      </div>
+      <span class="eyebrow">Intro to Python</span>
+      <h1>Student Python Showcase</h1>
+      <p class="lede">Final projects from our intro Python class. Every one is a real program that runs right in your browser.</p>
+    </header>
+
+    <div class="note">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <p><strong>Welcome, families.</strong> Each project is protected by a password that belongs to its student. Ask your child to share it, or to show you their program in action.</p>
+    </div>
+
+    <h2 class="section">Choose a student</h2>
+    <ul class="grid">
+      <li><a class="card c0" href="programs/wordalopod/"><div class="avatar" aria-hidden="true">J</div><div><h3 class="name">Jasmina H.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
+      <li><a class="card c1" href="programs/noah-wordle/"><div class="avatar" aria-hidden="true">N</div><div><h3 class="name">Noah D.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
+      <li><a class="card c2" href="programs/samika-wordle/"><div class="avatar" aria-hidden="true">S</div><div><h3 class="name">Samika H.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
+      <li><a class="card c3" href="programs/wyattrle/"><div class="avatar" aria-hidden="true">W</div><div><h3 class="name">Wyatt A.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
+    </ul>
+  </div>
+  <footer><div class="wrap">Tessellations &middot; Intro to Computer Science</div></footer>
+</body>
+</html>
