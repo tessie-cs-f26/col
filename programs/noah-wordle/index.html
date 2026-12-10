@@ -199,7 +199,7 @@
 
           var html;
           if (window.crossOriginIsolated) {
-            html = '<script type="py" terminal worker src="' + src + '" config=\'{"files":{"../../words.py":"./words.py","./score.txt":"./score.txt"}}\'>' + close;
+            html = '<script type="py" terminal worker src="' + src + '" config=\'{"files":{"../../words.py":"./words.py"}}\'>' + close;
           } else if (canTry && "serviceWorker" in navigator) {
             html = '<p class="wait">Getting ready...</p>';
             var go = function () { location.reload(); };
@@ -222,10 +222,6 @@
               "# main.py does 'from words import WORDS', so copy words.py next to it first.",
               "response = await fetch('../../words.py')",
               "with open('words.py', 'w') as f:",
-              "    f.write(await response.text())",
-              "# the program reads score.txt, so copy it next to main.py first.",
-              "response = await fetch('./score.txt')",
-              "with open('score.txt', 'w') as f:",
               "    f.write(await response.text())"
             ].join("\n");
             html = '<script type="py">' + py + close +
