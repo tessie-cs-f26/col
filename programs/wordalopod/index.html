@@ -157,9 +157,9 @@
   <h1>Wordalopod</h1>
   <p class="byline">By Jasmina</p>
 
-  <section class="sheet">
+  <section class="sheet unlocked-only">
     <h2>What it does</h2>
-    <p>A word-guessing game. The program picks a secret five-letter word, and you have six tries to find it. Green means the right letter in the right place, yellow means the right letter in the wrong place. You can ask for a hint. It uses the wonderwords library to get its words.</p>
+    <p id="desc"></p>
   </section>
 
   <section class="sheet locked-only">
@@ -297,8 +297,9 @@
       var password = document.getElementById("pw").value.toLowerCase().replace(/[\s-]+/g, "");
       errorBox.textContent = "Checking...";
       try {
-        var code = await decryptWith(password);
-        sessionStorage.setItem(KEY, code);
+        var payload = JSON.parse(await decryptWith(password));
+        sessionStorage.setItem(KEY, payload.code);
+        sessionStorage.setItem("desc-wordalopod", payload.desc);
         location.reload();
       } catch (err) {
         errorBox.textContent = "That password is not right. Try again.";
@@ -306,9 +307,11 @@
     });
 
     document.getElementById("lock-again").addEventListener("click", function () {
-      try { sessionStorage.removeItem(KEY); } catch (e) {}
+      try { sessionStorage.removeItem(KEY); sessionStorage.removeItem("desc-wordalopod"); } catch (e) {}
       location.reload();
     });
+
+    try { document.getElementById("desc").textContent = sessionStorage.getItem("desc-wordalopod") || ""; } catch (e) {}
 
     var button = document.getElementById("toggle-code");
     var wrap = document.getElementById("code-wrap");
