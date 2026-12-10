@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Python Showcase</title>
-  <meta name="description" content="Final projects from our intro Python class.">
+  <title>Tessellations Celebration of Learning</title>
+  <meta name="description" content="Tessellations Celebration of Learning: final projects from our intro Python class.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,6 +20,8 @@
       --grey: #787c7e;
       --teal: #2f6f5e;
       --coral: #d9694f;
+      --purple: #7a5fb5;
+      --amber: #bf7d16;
       --blue: #4a7fc1;
       --shadow: 0 1px 0 rgba(29,43,40,.06), 0 10px 24px -12px rgba(29,43,40,.28);
     }
@@ -43,7 +45,7 @@
     }
     @media (prefers-color-scheme: dark) { body::before { opacity: .1; } }
 
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
     header.hero { padding: 64px 0 36px; text-align: center; }
     .eyebrow {
@@ -80,7 +82,9 @@
     h2.section {
       font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; font-size: 1.5rem; margin: 0 0 18px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 20px; padding: 0; margin: 0 0 56px; list-style: none; }
+    .grid > li { min-width: 0; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 0; margin: 0 0 56px; list-style: none; }
+    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(5, 1fr); } }
     .card {
       display: flex; flex-direction: column; gap: 18px; height: 100%; text-decoration: none; color: inherit;
       background: var(--card); border: 1px solid var(--edge); border-radius: 20px; padding: 22px;
@@ -100,10 +104,10 @@
     .open { font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
     .open span { transition: transform .18s ease; display: inline-block; }
     .card:hover .open span { transform: translateX(4px); }
-    .c0 { --accent: var(--green); } .c1 { --accent: var(--blue); } .c2 { --accent: var(--coral); } .c3 { --accent: var(--teal); }
+    .c0 { --accent: var(--green); } .c1 { --accent: var(--blue); } .c2 { --accent: var(--coral); } .c3 { --accent: var(--purple); } .c4 { --accent: var(--amber); } .c5 { --accent: var(--teal); }
     .c0 .avatar { color: #fff; }
-    .c1 .open { color: #3569a6; } .c2 .open { color: #b8503a; } .c0 .open { color: #4c8747; }
-    @media (prefers-color-scheme: dark) { .c1 .open { color: #8db6ea; } .c2 .open { color: #f09a85; } .c0 .open { color: #96d08f; } .c3 .open { color: #8ed0bd; } }
+    .c1 .open { color: #3569a6; } .c2 .open { color: #b8503a; } .c0 .open { color: #4c8747; } .c3 .open { color: #6a4fa3; } .c4 .open { color: #8f5c0c; } .c5 .open { color: #2f6f5e; }
+    @media (prefers-color-scheme: dark) { .c1 .open { color: #8db6ea; } .c2 .open { color: #f09a85; } .c0 .open { color: #96d08f; } .c3 .open { color: #b9a5e6; } .c4 .open { color: #e5b162; } .c5 .open { color: #8ed0bd; } }
 
     footer { border-top: 1px solid var(--edge); padding: 26px 0 44px; text-align: center; color: var(--soft); font-size: .95rem; }
     @media (prefers-reduced-motion: reduce) { .tile { animation: none; } .card, .open span { transition: none; } }
@@ -116,14 +120,13 @@
         <div class="tile g">P</div><div class="tile y">Y</div><div class="tile x">T</div>
         <div class="tile g">H</div><div class="tile y">O</div><div class="tile x">N</div>
       </div>
-      <span class="eyebrow">Intro to Python</span>
-      <h1>Student Python Showcase</h1>
+      <h1>Tessellations Celebration of Learning</h1>
       <p class="lede">Final projects from our intro Python class.</p>
     </header>
 
     <div class="note">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      <p><strong>Welcome, families.</strong> Each project is protected by a password that belongs to its student. Ask your child to share it, or to show you their program in action.</p>
+      <p><strong>Welcome, families.</strong> Each project is protected by a password that belongs to its student. Ask the student to share it, or to show you their program in action.</p>
     </div>
 
     <h2 class="section">Choose a student</h2>
@@ -132,7 +135,7 @@
       <li><a class="card c1" href="programs/wordalopod/"><div class="avatar" aria-hidden="true">J</div><div><h3 class="name">Jasmina H.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
       <li><a class="card c2" href="programs/noah-wordle/"><div class="avatar" aria-hidden="true">N</div><div><h3 class="name">Noah D.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
       <li><a class="card c3" href="programs/samika-wordle/"><div class="avatar" aria-hidden="true">S</div><div><h3 class="name">Samika H.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
-      <li><a class="card c0" href="programs/wyattrle/"><div class="avatar" aria-hidden="true">W</div><div><h3 class="name">Wyatt A.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
+      <li><a class="card c4" href="programs/wyattrle/"><div class="avatar" aria-hidden="true">W</div><div><h3 class="name">Wyatt A.</h3></div><div class="row"><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password needed</span><span class="open">Open <span aria-hidden="true">&rarr;</span></span></div></a></li>
     </ul>
   </div>
   <footer><div class="wrap">Tessellations &middot; Intro to Computer Science</div></footer>
